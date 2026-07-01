@@ -1,0 +1,75 @@
+/* Track-changes (suggestions) styles */
+
+/* Hide the inline marker tags, like comment tags. */
+.cm-suggestion-tag {
+	display: none !important;
+	width: 0 !important;
+	height: 0 !important;
+	overflow: hidden !important;
+	position: absolute !important;
+	visibility: hidden !important;
+}
+
+/* Proposed insertion: underlined, green. */
+.cm-suggestion-insert {
+	color: #1a7f37;
+	text-decoration: underline;
+	text-decoration-color: rgba(26, 127, 55, 0.6);
+	background-color: rgba(26, 127, 55, 0.1);
+	cursor: pointer;
+}
+
+/* Proposed deletion: struck through, red. */
+.cm-suggestion-delete {
+	color: #cf222e;
+	text-decoration: line-through;
+	text-decoration-color: rgba(207, 34, 46, 0.7);
+	background-color: rgba(207, 34, 46, 0.1);
+	cursor: pointer;
+}
+
+/* Accept/Reject popup shown when a suggestion is clicked. */
+.cm-suggestion-tooltip {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 8px;
+	background: var(--background-color, #fff);
+	border: 1px solid var(--accent-border, #d0d7de);
+	border-radius: 6px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+	font-size: 0.85em;
+}
+
+.cm-suggestion-tooltip-label {
+	color: var(--text-secondary, #57606a);
+	margin-right: 2px;
+	white-space: nowrap;
+}
+
+.cm-suggestion-tooltip button {
+	border: none;
+	border-radius: 4px;
+	padding: 3px 8px;
+	cursor: pointer;
+	font-size: 0.9em;
+	white-space: nowrap;
+}
+
+.cm-suggestion-accept {
+	background-color: rgba(26, 127, 55, 0.15);
+	color: #1a7f37;
+}
+
+.cm-suggestion-accept:hover {
+	background-color: rgba(26, 127, 55, 0.3);
+}
+
+.cm-suggestion-reject {
+	background-color: rgba(207, 34, 46, 0.15);
+	color: #cf222e;
+}
+
+.cm-suggestion-reject:hover {
+	background-color: rgba(207, 34, 46, 0.3);
+}

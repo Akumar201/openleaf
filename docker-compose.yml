@@ -1,0 +1,24 @@
+# OpenLeaf dev environment — fully isolated in a container.
+#   docker compose up --build     # start (first run builds the image)
+#   docker compose down           # stop
+# App is served at http://localhost:5173
+services:
+  openleaf:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    volumes:
+      # Bind-mount source for live editing...
+      - .:/app
+      # ...but keep the container's node_modules (anonymous volume shadows the host,
+      # so the host stays clean and there's no arch mismatch).
+      - /app/node_modules
+    environment:
+      # File watching across the Docker VM boundary on macOS needs polling for HMR.
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    # generate:plugins creates src/plugins/index.ts (a build artifact the `dev`
+    # script doesn't produce on its own) before starting Vite.
+    command: sh -c "npm run generate:plugins && npm run dev -- --host 0.0.0.0"

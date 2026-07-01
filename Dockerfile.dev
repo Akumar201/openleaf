@@ -1,0 +1,16 @@
+# OpenLeaf — development container
+# Node + all dependencies live inside this image, nothing touches the host.
+FROM node:24-bookworm
+
+WORKDIR /app
+
+# Install dependencies in an image layer (cached). Only the manifest is copied here;
+# the actual source is bind-mounted at runtime via docker-compose.
+COPY package.json package-lock.json* ./
+RUN npm install
+
+# Vite dev server
+EXPOSE 5173
+
+# Overridden by docker-compose, kept here so the image is runnable standalone.
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
